@@ -52,3 +52,24 @@ for(const [grup,list] of Object.entries(JASA)){
 const nv=document.getElementById("novel");nv.target="_blank";nv.rel="noopener";
 nv.href=wa("Halo, saya mau pesan novel Belum Usai.\nNama: \nAlamat: \nJumlah: \nNama untuk tanda tangan: ");
 </script></body></html>
+<script>
+(()=>{
+const h=document.querySelector("header"),p=h.querySelector("p");
+const q=document.createElement("p");
+q.style.cssText="color:#e0b752;font:700 22px 'Cormorant Garamond',serif;min-height:1.6em";
+h.append(q);
+const teks=p.textContent;
+p.style.minHeight=p.offsetHeight+"px";
+const baris=[[p,teks],[q,"by Nandi Cahyana"]];
+let b=0,n=0;
+(function ketik(){
+  const [el,t]=baris[b];
+  el.textContent=t.slice(0,n)+"|";
+  if(n++<t.length) return setTimeout(ketik,60);
+  el.textContent=t;
+  n=0;
+  if(b===0){b=1;return setTimeout(ketik,400);}
+  setTimeout(()=>{p.textContent="";q.textContent="";b=0;ketik();},2500);
+})();
+})();
+</script>
